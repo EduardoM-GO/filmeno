@@ -8,6 +8,7 @@ final class AdaptiveMovieGridWidget extends StatelessWidget {
   final ScrollController? controller;
   final bool showLoadingFooter;
   final EdgeInsetsGeometry padding;
+  final Widget Function(TrendingMovie movie)? cardBuilder;
 
   const AdaptiveMovieGridWidget({
     super.key,
@@ -15,6 +16,7 @@ final class AdaptiveMovieGridWidget extends StatelessWidget {
     this.controller,
     this.showLoadingFooter = false,
     this.padding = const EdgeInsets.fromLTRB(16, 12, 16, 24),
+    this.cardBuilder,
   });
 
   @override
@@ -50,7 +52,11 @@ final class AdaptiveMovieGridWidget extends StatelessWidget {
               );
             }
 
-            return MovieCardWidget(movie: movies[index]);
+            final movie = movies[index];
+            if (cardBuilder != null) {
+              return cardBuilder!(movie);
+            }
+            return MovieCardWidget(movie: movie);
           },
         );
       },

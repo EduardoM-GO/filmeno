@@ -32,7 +32,11 @@ class UserProfileMovieNotifier extends _$UserProfileMovieNotifier {
     if (newStatus == MovieInteractionStatusEnum.none) {
       await repository
           .deleteMovieInteraction('${mediaType.storageValue}:$mediaId')
-          .run();
+          .run()
+          .then((either) => either.match(
+                (falha) => throw falha,
+                (_) => null,
+              ));
     } else {
       final interaction = UserInteractionMovie(
         id: mediaId,
@@ -43,7 +47,10 @@ class UserProfileMovieNotifier extends _$UserProfileMovieNotifier {
         status: newStatus,
         updatedAt: DateTime.now(),
       );
-      await repository.saveMovieInteraction(interaction).run();
+      await repository.saveMovieInteraction(interaction).run().then((either) => either.match(
+            (falha) => throw falha,
+            (_) => null,
+          ));
     }
 
     await _recalculateScores(repository);
@@ -51,7 +58,10 @@ class UserProfileMovieNotifier extends _$UserProfileMovieNotifier {
 
   Future<void> _recalculateScores(UserProfileRepository repository) async {
     final result = await repository.getAllInteractedMovies().run();
-    final movies = result.getOrElse((_) => []);
+    final movies = result.match(
+      (falha) => throw falha,
+      (movies) => movies,
+    );
 
     final Map<String, int> newScores = {};
 
@@ -66,5 +76,10 @@ class UserProfileMovieNotifier extends _$UserProfileMovieNotifier {
     }
 
     await repository.saveGenreScores(newScores);
+  }
+
+  /// Força atualização da stream (útil para pull-to-refresh)
+  void refresh() {
+    ref.invalidateSelf();
   }
 }

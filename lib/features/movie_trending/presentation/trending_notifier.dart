@@ -25,7 +25,7 @@ class TrendingMovies extends _$TrendingMovies {
     final result = await repository.getTrendingMovies(page: page).run();
 
     return result.match(
-      (falha) => throw Exception(falha.mensagem),
+      (falha) => throw falha,
       (movies) {
         if (movies.isEmpty) _hasReachedEnd = true;
         return movies;

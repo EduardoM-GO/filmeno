@@ -16,8 +16,14 @@ class MovieDetailsNotifier extends _$MovieDetailsNotifier {
         .run();
 
     return result.match(
-      (falha) => throw Exception(falha.mensagem),
+      (falha) => throw falha,
       (details) => details,
     );
+  }
+
+  /// Permite forçar uma atualização dos detalhes (útil após mudança de interação)
+  void refresh() {
+    state = const AsyncLoading();
+    ref.invalidateSelf();
   }
 }

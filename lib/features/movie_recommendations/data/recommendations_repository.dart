@@ -5,6 +5,7 @@ import '../../../core/network/functional_client.dart';
 import '../../../shared/exceptions/falha.dart';
 import '../../movie_search/domain/enums/media_type_enum.dart';
 import '../../movie_trending/domain/trending_movie.dart';
+import '../domain/recommended_movie.dart';
 
 class RecommendationsRepository {
   final FunctionalClient _client;
@@ -17,7 +18,7 @@ class RecommendationsRepository {
   RecommendationsRepository(this._client, this._db);
 
   /// Busca títulos recomendados baseados na matriz de gêneros local.
-  TaskEither<Falha, List<TrendingMovie>> getRecommendedMovies() {
+  TaskEither<Falha, List<RecommendedMovie>> getRecommendedMovies() {
     return TaskEither.tryCatch(
       () async {
         // 1. Buscar as pontuações de gêneros no Sembast
@@ -25,7 +26,7 @@ class RecommendationsRepository {
 
         // Se o perfil não existir ou não tiver pontos, retorna vazio (a UI fará o fallback)
         if (profileDoc == null || profileDoc['genres_score'] == null) {
-          return <TrendingMovie>[];
+          return <RecommendedMovie>[];
         }
 
         final scores = Map<String, int>.from(profileDoc['genres_score'] as Map);
@@ -34,13 +35,14 @@ class RecommendationsRepository {
         final topGenres = scores.entries.where((entry) => entry.value > 0).toList()
           ..sort((a, b) => b.value.compareTo(a.value)); // Ordenação decrescente
 
-        final genreIdsIds = topGenres.take(3).map((e) => e.key).toList();
+        final genreIds = topGenres.take(3).map((e) => e.key).toList();
+        final genreScores = {for (var g in topGenres.take(3)) g.key: g.value};
 
         // Fallback se o usuário só tiver negativado gêneros até agora
-        if (genreIdsIds.isEmpty) return <TrendingMovie>[];
+        if (genreIds.isEmpty) return <RecommendedMovie>[];
 
         // Criamos a string para o parâmetro with_genres separando por '|' (Operador OR do TMDB)
-        final genresParam = genreIdsIds.join('|');
+        final genresParam = genreIds.join('|');
 
         final recommendedMovies = await _discoverByGenres(
           endpoint: '/discover/movie',
@@ -62,15 +64,68 @@ class RecommendationsRepository {
         final userMoviesSnapshot = await _moviesStore.find(_db);
         final excludedIds = userMoviesSnapshot.map((s) => s.key).toSet();
 
-        return apiTitles
+        // Adicionar razão de recomendação baseada nos gêneros que coincidiram
+        final recommendedWithReason = apiTitles
             .where(
               (title) => !excludedIds.contains('${title.mediaType.storageValue}:${title.id}'),
             )
+            .map((movie) {
+              final matchedGenres = movie.genreIds
+                  .where((g) => genreScores.containsKey(g.toString()))
+                  .map((g) => genreScores[g.toString()]!)
+                  .toList();
+
+              String reason;
+              if (matchedGenres.isNotEmpty) {
+                final topScore = matchedGenres.reduce((a, b) => a > b ? a : b);
+                final genreId = genreScores.entries.firstWhere((e) => e.value == topScore).key;
+                reason = 'Porque você curte ${_getGenreName(genreId)}';
+              } else {
+                reason = 'Baseado nos seus gostos';
+              }
+
+              return RecommendedMovie.fromTrendingMovie(movie, recommendationReason: reason);
+            })
             .toList();
+
+        return recommendedWithReason;
       },
       (error, stack) => FalhaDesconhecida(
           msg: 'Erro no motor de recomendações: $error', erro: error, stack: stack),
     );
+  }
+
+  String _getGenreName(String genreId) {
+    const genreNames = {
+      '28': 'Ação',
+      '12': 'Aventura',
+      '16': 'Animação',
+      '35': 'Comédia',
+      '80': 'Crime',
+      '99': 'Documentário',
+      '18': 'Drama',
+      '10751': 'Família',
+      '14': 'Fantasia',
+      '36': 'História',
+      '27': 'Terror',
+      '10402': 'Música',
+      '9648': 'Mistério',
+      '10749': 'Romance',
+      '878': 'Ficção Científica',
+      '10770': 'Filme para TV',
+      '53': 'Suspense',
+      '10752': 'Guerra',
+      '37': 'Faroeste',
+      '10759': 'Ação e Aventura',
+      '10762': 'Infantil',
+      '10763': 'Notícias',
+      '10764': 'Reality',
+      '10765': 'Ficção Científica e Fantasia',
+      '10766': 'Soap',
+      '10767': 'Talk',
+      '10768': 'Guerra e Política',
+    };
+    return genreNames[genreId] ?? 'Gênero $genreId';
   }
 
   TaskEither<Falha, List<TrendingMovie>> _discoverByGenres({

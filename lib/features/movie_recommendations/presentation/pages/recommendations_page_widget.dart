@@ -4,7 +4,9 @@ import 'package:filmeno/core/ui_kit/widgets/app_loading_state_widget.dart';
 import 'package:filmeno/core/ui_kit/widgets/app_page_shell_widget.dart';
 import 'package:filmeno/core/ui_kit/widgets/cinema_empty_widget.dart';
 import 'package:filmeno/core/ui_kit/widgets/media_type_filter_bar_widget.dart';
+import 'package:filmeno/features/movie_recommendations/domain/recommended_movie.dart';
 import 'package:filmeno/features/movie_recommendations/presentation/movie_recommendations_notifier.dart';
+import 'package:filmeno/features/movie_recommendations/presentation/widgets/recommended_movie_card_widget.dart';
 import 'package:filmeno/features/movie_search/domain/enums/media_type_filter_enum.dart';
 import 'package:filmeno/features/movie_search/presentation/widgets/movie_search_anchor_widget.dart';
 import 'package:flutter/material.dart';
@@ -46,7 +48,12 @@ final class RecommendationsPageWidget extends HookConsumerWidget {
                 return RefreshIndicator(
                   onRefresh: () async =>
                       ref.read(movieRecommendationsProvider.notifier).refresh(),
-                  child: AdaptiveMovieGridWidget(movies: filteredMovies),
+                  child: AdaptiveMovieGridWidget(
+                    movies: filteredMovies,
+                    cardBuilder: (movie) => RecommendedMovieCardWidget(
+                      movie: movie as RecommendedMovie,
+                    ),
+                  ),
                 );
               },
               loading: () => const AppLoadingStateWidget(

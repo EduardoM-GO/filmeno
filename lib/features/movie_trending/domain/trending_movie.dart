@@ -1,35 +1,26 @@
 import 'package:filmeno/features/movie_search/domain/enums/media_type_enum.dart';
+import 'package:filmeno/shared/models/base_media_item.dart';
 
-final class TrendingMovie {
-  final int id;
-  final String title;
-  final String posterPath;
-  final MediaTypeEnum mediaType;
-  final double voteAverage;
-
-  TrendingMovie({
-    required this.id,
-    required this.title,
-    required this.posterPath,
-    required this.mediaType,
-    required this.voteAverage,
+class TrendingMovie extends BaseMediaItem {
+  const TrendingMovie({
+    required super.id,
+    required super.title,
+    required super.posterPath,
+    required super.mediaType,
+    required super.voteAverage,
   });
 
   factory TrendingMovie.fromMap(
     Map<String, dynamic> map, {
     MediaTypeEnum fallbackMediaType = MediaTypeEnum.unknown,
   }) {
-    final parsedMediaType =
-        MediaTypeEnum.fromString(map['media_type'] as String?);
-    final mediaType =
-        parsedMediaType.isSupported ? parsedMediaType : fallbackMediaType;
-
+    final base = BaseMediaItem.createFromTrendingMap(map, fallbackMediaType: fallbackMediaType);
     return TrendingMovie(
-      id: map['id'] ?? 0,
-      title: map['title'] ?? map['name'] ?? '',
-      posterPath: map['poster_path'] ?? '',
-      mediaType: mediaType,
-      voteAverage: (map['vote_average'] as num?)?.toDouble() ?? 0.0,
+      id: base.id,
+      title: base.title,
+      posterPath: base.posterPath,
+      mediaType: base.mediaType,
+      voteAverage: base.voteAverage,
     );
   }
 }

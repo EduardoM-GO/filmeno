@@ -1,4 +1,5 @@
 import 'package:filmeno/features/movie_recommendations/presentation/pages/recommendations_page_widget.dart';
+import 'package:filmeno/features/settings/presentation/settings_page_widget.dart';
 import 'package:filmeno/features/user_profile/presentation/profile_watchlist_page_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -33,6 +34,12 @@ class MainPageWidget extends HookConsumerWidget {
         icon: Icons.bookmark_border,
         selectedIcon: Icons.bookmark,
         page: ProfileWatchlistPageWidget(),
+      ),
+      _MainDestination(
+        label: 'Configurações',
+        icon: Icons.settings_outlined,
+        selectedIcon: Icons.settings,
+        page: SettingsPageWidget(),
       ),
     ];
 

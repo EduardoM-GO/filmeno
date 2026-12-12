@@ -35,26 +35,30 @@ class ProfileWatchlistPageWidget extends HookConsumerWidget {
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
           ),
           Expanded(
-            child: interactionsAsync.when(
-              data: (allInteractions) {
-                final filteredMovies = allInteractions.where((interaction) {
-                  final matchesStatus = selectedFilter.value == null ||
-                      interaction.status == selectedFilter.value;
-                  final matchesMedia =
-                      selectedMediaFilter.value.matches(interaction.mediaType);
+            child: RefreshIndicator(
+              onRefresh: () async =>
+                  ref.read(userProfileMovieProvider.notifier).refresh(),
+              child: interactionsAsync.when(
+                data: (allInteractions) {
+                  final filteredMovies = allInteractions.where((interaction) {
+                    final matchesStatus = selectedFilter.value == null ||
+                        interaction.status == selectedFilter.value;
+                    final matchesMedia =
+                        selectedMediaFilter.value.matches(interaction.mediaType);
 
-                  return matchesStatus && matchesMedia;
-                }).toList();
+                    return matchesStatus && matchesMedia;
+                  }).toList();
 
-                if (filteredMovies.isEmpty) {
-                  return _buildEmptyState(selectedFilter.value);
-                }
+                  if (filteredMovies.isEmpty) {
+                    return _buildEmptyState(selectedFilter.value);
+                  }
 
-                return WatchlistMovieListWidget(movies: filteredMovies);
-              },
-              loading: () => const AppLoadingStateWidget(
-                  label: 'Abrindo sua biblioteca...'),
-              error: (err, __) => AppErrorStateWidget(error: err),
+                  return WatchlistMovieListWidget(movies: filteredMovies);
+                },
+                loading: () => const AppLoadingStateWidget(
+                    label: 'Abrindo sua biblioteca...'),
+                error: (err, __) => AppErrorStateWidget(error: err),
+              ),
             ),
           ),
         ],

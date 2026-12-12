@@ -38,7 +38,7 @@ class MovieSearchNotifier extends _$MovieSearchNotifier {
       if (!ref.mounted || searchVersion != _searchVersion) return;
 
       state = result.match(
-        (falha) => AsyncError(falha.mensagem, StackTrace.current),
+        (falha) => AsyncError(falha, StackTrace.current),
         (list) => AsyncData(list),
       );
     });
