@@ -9,6 +9,7 @@ final class UserInteractionMovie {
   final List<int> genreIds;
   final MovieInteractionStatusEnum status;
   final DateTime updatedAt;
+  final double voteAverage;
 
   UserInteractionMovie({
     required this.id,
@@ -18,6 +19,7 @@ final class UserInteractionMovie {
     required this.genreIds,
     required this.status,
     required this.updatedAt,
+    this.voteAverage = 0.0,
   });
 
   String get interactionKey => '${mediaType.storageValue}:$id';
@@ -31,6 +33,7 @@ final class UserInteractionMovie {
       'genre_ids': genreIds,
       'status': status.name,
       'updated_at': updatedAt.toIso8601String(),
+      'vote_average': voteAverage,
     };
   }
 
@@ -46,6 +49,29 @@ final class UserInteractionMovie {
       genreIds: List<int>.from(map['genre_ids'] ?? []),
       status: MovieInteractionStatusEnum.fromName(map['status'] as String?),
       updatedAt: DateTime.parse(map['updated_at'] as String),
+      voteAverage: (map['vote_average'] as num?)?.toDouble() ?? 0.0,
+    );
+  }
+
+  UserInteractionMovie copyWith({
+    int? id,
+    String? title,
+    MediaTypeEnum? mediaType,
+    String? posterPath,
+    List<int>? genreIds,
+    MovieInteractionStatusEnum? status,
+    DateTime? updatedAt,
+    double? voteAverage,
+  }) {
+    return UserInteractionMovie(
+      id: id ?? this.id,
+      title: title ?? this.title,
+      mediaType: mediaType ?? this.mediaType,
+      posterPath: posterPath ?? this.posterPath,
+      genreIds: genreIds ?? this.genreIds,
+      status: status ?? this.status,
+      updatedAt: updatedAt ?? this.updatedAt,
+      voteAverage: voteAverage ?? this.voteAverage,
     );
   }
 }

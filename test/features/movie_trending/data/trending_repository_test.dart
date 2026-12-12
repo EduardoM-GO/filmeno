@@ -1,18 +1,12 @@
-import 'package:filmeno/core/network/functional_client.dart';
-import 'package:filmeno/core/network/network_providers.dart';
+import 'package:filmeno/core/network/cached_functional_client.dart';
 import 'package:filmeno/features/movie_trending/data/trending_repository.dart';
-import 'package:filmeno/features/movie_trending/domain/trending_movie.dart';
 import 'package:filmeno/features/movie_search/domain/enums/media_type_enum.dart';
 import 'package:filmeno/shared/exceptions/falha.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:http/http.dart' as http;
 import 'package:mocktail/mocktail.dart';
 
-final class _MockHttpClient extends Mock implements http.Client {}
-
-final class _MockFunctionalClient extends Mock implements FunctionalClient {}
+final class _MockCachedFunctionalClient extends Mock implements CachedFunctionalClient {}
 
 TaskEither<Falha, Map<String, dynamic>> _rightMap(Map<String, dynamic> value) =>
     TaskEither.right(value);
@@ -21,22 +15,20 @@ TaskEither<Falha, Map<String, dynamic>> _leftFalha(Falha falha) =>
     TaskEither.left(falha);
 
 void main() {
-  late ProviderContainer container;
-  late _MockFunctionalClient mockClient;
-
-  setUp(() {
-    mockClient = _MockFunctionalClient();
-    container = ProviderContainer(
-      overrides: [
-        functionalClientProvider.overrideWithValue(mockClient),
-      ],
-    );
-    registerFallbackValue(<String, String>{});
-  });
-
-  tearDown(() => container.dispose());
-
   group('TrendingRepository', () {
+    late _MockCachedFunctionalClient mockClient;
+    late TrendingRepository repository;
+
+    setUpAll(() {
+      registerFallbackValue(<String, String>{});
+      registerFallbackValue(Duration.zero);
+    });
+
+    setUp(() {
+      mockClient = _MockCachedFunctionalClient();
+      repository = TrendingRepository(mockClient);
+    });
+
     test('Deve retornar lista de filmes quando a API retorna sucesso', () async {
       // Arrange
       final response = {
@@ -58,11 +50,13 @@ void main() {
         ],
       };
 
-      when(() => mockClient.get(any(), params: any(named: 'params')))
-          .thenAnswer((_) => _rightMap(response));
+      when(() => mockClient.get(
+        '/trending/all/day',
+        params: any(named: 'params'),
+        cacheTtl: any(named: 'cacheTtl'),
+      )).thenAnswer((_) => _rightMap(response));
 
       // Act
-      final repository = container.read(trendingRepositoryProvider);
       final result = await repository.getTrendingMovies(page: 1).run();
 
       // Assert
@@ -102,11 +96,13 @@ void main() {
         ],
       };
 
-      when(() => mockClient.get(any(), params: any(named: 'params')))
-          .thenAnswer((_) => _rightMap(response));
+      when(() => mockClient.get(
+        '/trending/all/day',
+        params: any(named: 'params'),
+        cacheTtl: any(named: 'cacheTtl'),
+      )).thenAnswer((_) => _rightMap(response));
 
       // Act
-      final repository = container.read(trendingRepositoryProvider);
       final result = await repository.getTrendingMovies(page: 1).run();
 
       // Assert
@@ -123,11 +119,13 @@ void main() {
 
     test('Deve retornar FalhaRede quando o cliente falha', () async {
       // Arrange
-      when(() => mockClient.get(any(), params: any(named: 'params')))
-          .thenAnswer((_) => _leftFalha(FalhaRede(msg: 'Erro de conexão', erro: Exception('network'), stack: StackTrace.current)));
+      when(() => mockClient.get(
+        '/trending/all/day',
+        params: any(named: 'params'),
+        cacheTtl: any(named: 'cacheTtl'),
+      )).thenAnswer((_) => _leftFalha(FalhaRede(msg: 'Erro de conexão', erro: Exception('network'), stack: StackTrace.current)));
 
       // Act
-      final repository = container.read(trendingRepositoryProvider);
       final result = await repository.getTrendingMovies(page: 1).run();
 
       // Assert
@@ -140,18 +138,24 @@ void main() {
 
     test('Deve passar parâmetros corretos para a API', () async {
       // Arrange
-      when(() => mockClient.get(any(), params: any(named: 'params')))
-          .thenAnswer((_) => _rightMap({'results': []}));
+      when(() => mockClient.get(
+        '/trending/all/day',
+        params: any(named: 'params'),
+        cacheTtl: any(named: 'cacheTtl'),
+      )).thenAnswer((_) => _rightMap({'results': []}));
 
       // Act
-      final repository = container.read(trendingRepositoryProvider);
       await repository.getTrendingMovies(page: 3).run();
 
       // Assert
-      verify(() => mockClient.get('/trending/all/day', params: {
-        'language': 'pt-BR',
-        'page': '3',
-      })).called(1);
+      verify(() => mockClient.get(
+        '/trending/all/day',
+        params: {
+          'language': 'pt-BR',
+          'page': '3',
+        },
+        cacheTtl: any(named: 'cacheTtl'),
+      )).called(1);
     });
   });
 }

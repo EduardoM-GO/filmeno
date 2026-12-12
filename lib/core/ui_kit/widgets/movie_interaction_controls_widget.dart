@@ -12,6 +12,7 @@ final class MovieInteractionControlsWidget extends ConsumerWidget {
   final String title;
   final String posterPath;
   final List<int> genreIds;
+  final double voteAverage;
 
   const MovieInteractionControlsWidget({
     super.key,
@@ -20,6 +21,7 @@ final class MovieInteractionControlsWidget extends ConsumerWidget {
     required this.title,
     required this.posterPath,
     required this.genreIds,
+    this.voteAverage = 0.0,
   });
 
   @override
@@ -52,6 +54,7 @@ final class MovieInteractionControlsWidget extends ConsumerWidget {
             posterPath: posterPath,
             genreIds: genreIds,
             newStatus: newStatus,
+            voteAverage: voteAverage,
           );
     }
 

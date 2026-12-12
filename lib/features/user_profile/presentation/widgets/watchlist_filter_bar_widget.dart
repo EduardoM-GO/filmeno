@@ -2,7 +2,7 @@ import 'package:filmeno/features/user_profile/domain/movie_interaction_status_en
 import 'package:filmeno/features/user_profile/presentation/widgets/status_filter_chip_widget.dart';
 import 'package:flutter/material.dart';
 
-final class WatchlistFilterBarWidget extends StatelessWidget {
+class WatchlistFilterBarWidget extends StatelessWidget {
   final ValueNotifier<MovieInteractionStatusEnum?> selectedFilter;
 
   const WatchlistFilterBarWidget({super.key, required this.selectedFilter});

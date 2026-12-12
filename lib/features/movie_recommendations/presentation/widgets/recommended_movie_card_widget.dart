@@ -1,8 +1,8 @@
 import 'package:filmeno/core/network/api_config.dart';
-import 'package:filmeno/core/ui_kit/widgets/poster_gradient_widget.dart';
-import 'package:filmeno/core/ui_kit/widgets/rating_badge_widget.dart';
 import 'package:filmeno/features/movie_details/presentation/movie_details_page_widget.dart';
 import 'package:filmeno/features/movie_recommendations/domain/recommended_movie.dart';
+import 'package:filmeno/features/movie_trending/presentation/widgets/poster_gradient_widget.dart';
+import 'package:filmeno/features/movie_trending/presentation/widgets/rating_badge_widget.dart';
 import 'package:animations/animations.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';

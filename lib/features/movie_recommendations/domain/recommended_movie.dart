@@ -9,6 +9,7 @@ class RecommendedMovie extends TrendingMovie {
     required super.posterPath,
     required super.mediaType,
     required super.voteAverage,
+    required super.genreIds,
     required this.recommendationReason,
   });
 
@@ -22,6 +23,7 @@ class RecommendedMovie extends TrendingMovie {
       posterPath: movie.posterPath,
       mediaType: movie.mediaType,
       voteAverage: movie.voteAverage,
+      genreIds: movie.genreIds,
       recommendationReason: recommendationReason,
     );
   }

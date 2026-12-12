@@ -52,7 +52,8 @@ class MovieDetailsPageWidget extends HookConsumerWidget {
                   mediaType: movie.mediaType,
                   title: movie.title,
                   posterPath: movie.posterPath,
-                  genreIds: movie.genres.map((g) => g.id).toList()),
+                  genreIds: movie.genres.map((g) => g.id).toList(),
+                  voteAverage: movie.voteAverage),
             ),
             SliverPadding(
               padding: const EdgeInsets.all(16.0),

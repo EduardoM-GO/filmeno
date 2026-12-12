@@ -8,6 +8,7 @@ class TrendingMovie extends BaseMediaItem {
     required super.posterPath,
     required super.mediaType,
     required super.voteAverage,
+    required super.genreIds,
   });
 
   factory TrendingMovie.fromMap(
@@ -21,6 +22,7 @@ class TrendingMovie extends BaseMediaItem {
       posterPath: base.posterPath,
       mediaType: base.mediaType,
       voteAverage: base.voteAverage,
+      genreIds: base.genreIds,
     );
   }
 }

@@ -1,26 +1,30 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:sembast/sembast.dart';
 
-import '../../../core/network/functional_client.dart';
+import '../../../core/network/cached_functional_client.dart';
 import '../../../shared/exceptions/falha.dart';
 import '../../movie_search/domain/enums/media_type_enum.dart';
-import '../../movie_trending/domain/trending_movie.dart';
+import '../../movie_trending/domain/trending_movie.dart'
+    show TrendingMovie;
 import '../domain/recommended_movie.dart';
 
 class RecommendationsRepository {
-  final FunctionalClient _client;
+  final Future<CachedFunctionalClient> _clientFuture;
   final Database _db;
 
   final _profileStore = intMapStoreFactory.store('user_profile');
   final _moviesStore = stringMapStoreFactory.store('movies_interactions');
   final int _profileKey = 1;
 
-  RecommendationsRepository(this._client, this._db);
+  RecommendationsRepository(this._clientFuture, this._db);
+
+  Future<CachedFunctionalClient> get _client => _clientFuture;
 
   /// Busca títulos recomendados baseados na matriz de gêneros local.
   TaskEither<Falha, List<RecommendedMovie>> getRecommendedMovies() {
     return TaskEither.tryCatch(
       () async {
+        final client = await _clientFuture;
         // 1. Buscar as pontuações de gêneros no Sembast
         final profileDoc = await _profileStore.record(_profileKey).get(_db);
 
@@ -48,12 +52,14 @@ class RecommendationsRepository {
           endpoint: '/discover/movie',
           genresParam: genresParam,
           fallbackMediaType: MediaTypeEnum.movie,
+          client: client,
         ).run();
 
         final recommendedSeries = await _discoverByGenres(
           endpoint: '/discover/tv',
           genresParam: genresParam,
           fallbackMediaType: MediaTypeEnum.tv,
+          client: client,
         ).run();
 
         final apiTitles = [
@@ -132,12 +138,13 @@ class RecommendationsRepository {
     required String endpoint,
     required String genresParam,
     required MediaTypeEnum fallbackMediaType,
+    required CachedFunctionalClient client,
   }) {
-    return _client.get(endpoint, params: {
+    return client.get(endpoint, params: {
       'language': 'pt-BR',
       'with_genres': genresParam,
       'sort_by': 'popularity.desc',
-    }).map((json) {
+    }, cacheTtl: const Duration(hours: 2)).map((json) {
       final results = json['results'] as List;
       return results
           .map((m) => TrendingMovie.fromMap(m, fallbackMediaType: fallbackMediaType))

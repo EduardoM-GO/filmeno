@@ -1,7 +1,7 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:sembast/sembast.dart';
 
-import '../../shared/exceptions/falha.dart';
+import '../../../shared/exceptions/falha.dart';
 import '../domain/app_settings.dart';
 
 class SettingsRepository {

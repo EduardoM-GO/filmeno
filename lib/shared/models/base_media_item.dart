@@ -6,6 +6,7 @@ class BaseMediaItem {
   final String posterPath;
   final MediaTypeEnum mediaType;
   final double voteAverage;
+  final List<int> genreIds;
 
   const BaseMediaItem({
     required this.id,
@@ -13,6 +14,7 @@ class BaseMediaItem {
     required this.posterPath,
     required this.mediaType,
     required this.voteAverage,
+    this.genreIds = const [],
   });
 
   static BaseMediaItem createFromTrendingMap(
@@ -30,6 +32,7 @@ class BaseMediaItem {
       posterPath: map['poster_path'] ?? '',
       mediaType: mediaType,
       voteAverage: (map['vote_average'] as num?)?.toDouble() ?? 0.0,
+      genreIds: List<int>.from(map['genre_ids'] ?? []),
     );
   }
 
@@ -40,6 +43,7 @@ class BaseMediaItem {
       posterPath: map['poster_path'] ?? '',
       mediaType: MediaTypeEnum.fromString(map['media_type']),
       voteAverage: (map['vote_average'] as num?)?.toDouble() ?? 0.0,
+      genreIds: List<int>.from(map['genre_ids'] ?? []),
     );
   }
 }

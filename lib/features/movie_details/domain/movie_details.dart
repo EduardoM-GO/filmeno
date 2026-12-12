@@ -13,6 +13,7 @@ final class MovieDetails {
   final List<String> cast;
   final List<WatchProvider> streamingProviders;
   final String watchLink;
+  final double voteAverage;
 
   MovieDetails({
     required this.id,
@@ -25,6 +26,7 @@ final class MovieDetails {
     required this.cast,
     required this.streamingProviders,
     required this.watchLink,
+    required this.voteAverage,
   });
 
   factory MovieDetails.fromMap(
@@ -46,6 +48,7 @@ final class MovieDetails {
             [],
         cast: credits.take(5).map((c) => c['name'] as String).toList(),
         streamingProviders: providers,
-        watchLink: watchLink);
+        watchLink: watchLink,
+        voteAverage: (map['vote_average'] as num?)?.toDouble() ?? 0.0);
   }
 }

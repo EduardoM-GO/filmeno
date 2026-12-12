@@ -1,4 +1,3 @@
-import 'package:filmeno/features/movie_search/domain/enums/media_type_enum.dart';
 import 'package:filmeno/shared/models/base_media_item.dart';
 
 class SearchResult extends BaseMediaItem {
@@ -8,6 +7,7 @@ class SearchResult extends BaseMediaItem {
     required super.posterPath,
     required super.mediaType,
     required super.voteAverage,
+    required super.genreIds,
   });
 
   factory SearchResult.fromMap(Map<String, dynamic> map) {
@@ -18,6 +18,7 @@ class SearchResult extends BaseMediaItem {
       posterPath: base.posterPath,
       mediaType: base.mediaType,
       voteAverage: base.voteAverage,
+      genreIds: base.genreIds,
     );
   }
 }

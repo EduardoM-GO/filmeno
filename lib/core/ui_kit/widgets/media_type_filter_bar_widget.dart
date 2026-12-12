@@ -1,7 +1,7 @@
 import 'package:filmeno/features/movie_search/domain/enums/media_type_filter_enum.dart';
 import 'package:flutter/material.dart';
 
-final class MediaTypeFilterBarWidget extends StatelessWidget {
+class MediaTypeFilterBarWidget extends StatelessWidget {
   final ValueNotifier<MediaTypeFilterEnum> selectedFilter;
   final EdgeInsetsGeometry padding;
 

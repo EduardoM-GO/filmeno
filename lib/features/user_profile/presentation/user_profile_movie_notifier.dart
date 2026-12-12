@@ -3,7 +3,8 @@ import 'package:filmeno/features/movie_search/domain/enums/media_type_enum.dart'
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/local_storage/sembast_provider.dart';
-import '../data/user_profile_repository.dart';
+import '../data/user_profile_repository.dart'
+    show UserProfileRepository;
 import '../domain/user_interaction_movie.dart';
 
 part 'user_profile_movie_notifier.g.dart';
@@ -25,6 +26,7 @@ class UserProfileMovieNotifier extends _$UserProfileMovieNotifier {
     required String posterPath,
     required List<int> genreIds,
     required MovieInteractionStatusEnum newStatus,
+    double voteAverage = 0.0,
   }) async {
     final db = await ref.read(sembastDatabaseProvider.future);
     final repository = UserProfileRepository(db);
@@ -46,6 +48,7 @@ class UserProfileMovieNotifier extends _$UserProfileMovieNotifier {
         genreIds: genreIds,
         status: newStatus,
         updatedAt: DateTime.now(),
+        voteAverage: voteAverage,
       );
       await repository.saveMovieInteraction(interaction).run().then((either) => either.match(
             (falha) => throw falha,

@@ -1,0 +1,12 @@
+targets:
+  $default:
+    sources:
+      exclude:
+        - lib/features/user_profile/presentation/profile_watchlist_page_widget.dart
+        - lib/features/user_profile/presentation/widgets/library_list_widget.dart
+    builders:
+      riverpod_generator:
+        generate_for:
+          - lib/features/**/*.dart
+          - lib/core/**/*.dart
+          - lib/shared/**/*.dart
