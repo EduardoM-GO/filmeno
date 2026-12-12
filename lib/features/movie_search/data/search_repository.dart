@@ -15,21 +15,18 @@ final class SearchRepository {
   TaskEither<Falha, List<SearchResult>> searchMulti(String query) {
     if (query.isEmpty) return TaskEither.right([]);
 
-    return TaskEither.tryCatch(
-      () async {
-        final client = await _clientFuture;
-        return client.get(
-          '/search/multi',
-          params: {
-            'query': query,
-            'include_adult': 'true',
-            'language': 'pt-BR',
-          },
-          cacheTtl: const Duration(minutes: 5),
-        );
-      },
+    return TaskEither<Falha, CachedFunctionalClient>.tryCatch(
+      () async => _clientFuture,
       (error, stack) => FalhaDesconhecida(msg: 'Erro inesperado: $error', erro: error, stack: stack),
-    ).map((response) {
+    ).flatMap((client) => client.get(
+      '/search/multi',
+      params: {
+        'query': query,
+        'include_adult': 'true',
+        'language': 'pt-BR',
+      },
+      cacheTtl: const Duration(minutes: 5),
+    )).map((response) {
       final results = response['results'] as List;
       return results
           .map((m) => SearchResult.fromMap(m))

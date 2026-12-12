@@ -18,20 +18,17 @@ class MovieDetailsRepository {
     required int mediaId,
     required MediaTypeEnum mediaType,
   }) {
-    return TaskEither.tryCatch(
-      () async {
-        final client = await _clientFuture;
-        return client.get(
-          '/${mediaType.endpointSegment}/$mediaId',
-          params: {
-            'append_to_response': 'credits,watch/providers',
-            'language': 'pt-BR',
-          },
-          cacheTtl: const Duration(hours: 1),
-        );
-      },
+    return TaskEither<Falha, CachedFunctionalClient>.tryCatch(
+      () async => _clientFuture,
       (error, stack) => FalhaDesconhecida(msg: 'Erro inesperado: $error', erro: error, stack: stack),
-    ).map((response) {
+    ).flatMap((client) => client.get(
+      '/${mediaType.endpointSegment}/$mediaId',
+      params: {
+        'append_to_response': 'credits,watch/providers',
+        'language': 'pt-BR',
+      },
+      cacheTtl: const Duration(hours: 1),
+    )).map((response) {
       final providersData = response['watch/providers']?['results']?['BR'];
       final flatrate = providersData?['flatrate'] as List? ?? [];
 
