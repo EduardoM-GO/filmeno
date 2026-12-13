@@ -3,8 +3,7 @@ import 'package:filmeno/core/ui_kit/widgets/app_loading_state_widget.dart';
 import 'package:filmeno/core/ui_kit/widgets/app_page_shell_widget.dart';
 import 'package:filmeno/features/settings/domain/app_settings.dart';
 import 'package:filmeno/features/settings/presentation/settings_notifier.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 class SettingsPageWidget extends HookConsumerWidget {
@@ -52,7 +51,8 @@ class SettingsPageWidget extends HookConsumerWidget {
             ),
           ],
         ),
-        loading: () => const AppLoadingStateWidget(label: 'Carregando configurações...'),
+        loading: () =>
+            const AppLoadingStateWidget(label: 'Carregando configurações...'),
         error: (err, _) => AppErrorStateWidget(error: err),
       ),
     );
@@ -79,7 +79,8 @@ class SettingsPageWidget extends HookConsumerWidget {
     );
   }
 
-  Widget _buildThemeSelector(BuildContext context, WidgetRef ref, AppSettings settings) {
+  Widget _buildThemeSelector(
+      BuildContext context, WidgetRef ref, AppSettings settings) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -95,7 +96,9 @@ class SettingsPageWidget extends HookConsumerWidget {
           }).toList(),
           selected: {settings.themeMode},
           onSelectionChanged: (selection) {
-            ref.read(settingsProvider.notifier).updateThemeMode(selection.first);
+            ref
+                .read(settingsProvider.notifier)
+                .updateThemeMode(selection.first);
           },
         ),
       ],
@@ -108,7 +111,8 @@ class SettingsPageWidget extends HookConsumerWidget {
         ThemeModeOption.dark => Icons.dark_mode,
       };
 
-  Widget _buildLanguageSelector(BuildContext context, WidgetRef ref, AppSettings settings) {
+  Widget _buildLanguageSelector(
+      BuildContext context, WidgetRef ref, AppSettings settings) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -130,12 +134,15 @@ class SettingsPageWidget extends HookConsumerWidget {
     );
   }
 
-  Widget _buildAnalyticsToggle(BuildContext context, WidgetRef ref, AppSettings settings) {
+  Widget _buildAnalyticsToggle(
+      BuildContext context, WidgetRef ref, AppSettings settings) {
     return SwitchListTile(
       title: const Text('Dados de uso anônimos'),
-      subtitle: const Text('Ajude a melhorar o app enviando estatísticas anônimas'),
+      subtitle:
+          const Text('Ajude a melhorar o app enviando estatísticas anônimas'),
       value: settings.enableAnalytics,
-      onChanged: (value) => ref.read(settingsProvider.notifier).updateAnalytics(value),
+      onChanged: (value) =>
+          ref.read(settingsProvider.notifier).updateAnalytics(value),
     );
   }
 
@@ -153,7 +160,8 @@ class SettingsPageWidget extends HookConsumerWidget {
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('Limpar cache?'),
-        content: const Text('Isso removerá imagens em cache e dados temporários. Suas preferências e biblioteca não serão afetadas.'),
+        content: const Text(
+            'Isso removerá imagens em cache e dados temporários. Suas preferências e biblioteca não serão afetadas.'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),

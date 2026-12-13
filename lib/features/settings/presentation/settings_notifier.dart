@@ -1,8 +1,9 @@
 import 'package:filmeno/core/local_storage/sembast_provider.dart';
+import 'package:filmeno/core/network/network_providers.dart';
 import 'package:filmeno/features/settings/data/settings_repository.dart';
 import 'package:filmeno/features/settings/domain/app_settings.dart';
+import 'package:flutter/painting.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 part 'settings_notifier.g.dart';
 
@@ -53,6 +54,14 @@ class SettingsNotifier extends _$SettingsNotifier {
   }
 
   Future<void> clearCache() async {
-    // TODO: Implementar limpeza de cache (imagens, dados TMDB, etc.)
+    final cacheRepository = await ref.read(cacheRepositoryProvider.future);
+    final result = await cacheRepository.clearCache().run();
+    result.match(
+      (falha) => throw Exception(falha.mensagem),
+      (_) {
+        PaintingBinding.instance.imageCache.clear();
+        PaintingBinding.instance.imageCache.clearLiveImages();
+      },
+    );
   }
 }
