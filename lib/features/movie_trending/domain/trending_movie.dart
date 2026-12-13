@@ -15,7 +15,8 @@ class TrendingMovie extends BaseMediaItem {
     Map<String, dynamic> map, {
     MediaTypeEnum fallbackMediaType = MediaTypeEnum.unknown,
   }) {
-    final base = BaseMediaItem.createFromTrendingMap(map, fallbackMediaType: fallbackMediaType);
+    final base = BaseMediaItem.createFromTrendingMap(map,
+        fallbackMediaType: fallbackMediaType);
     return TrendingMovie(
       id: base.id,
       title: base.title,

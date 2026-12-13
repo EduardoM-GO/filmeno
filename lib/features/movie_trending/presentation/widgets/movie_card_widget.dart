@@ -4,7 +4,7 @@ import 'package:filmeno/core/network/api_config.dart';
 import 'package:filmeno/features/movie_details/presentation/movie_details_page_widget.dart';
 import 'package:filmeno/features/movie_trending/presentation/widgets/poster_gradient_widget.dart';
 import 'package:filmeno/features/movie_trending/presentation/widgets/rating_badge_widget.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../domain/trending_movie.dart';
 

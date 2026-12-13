@@ -5,7 +5,7 @@ import 'package:filmeno/features/movie_trending/presentation/widgets/poster_grad
 import 'package:filmeno/features/movie_trending/presentation/widgets/rating_badge_widget.dart';
 import 'package:animations/animations.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class RecommendedMovieCardWidget extends StatelessWidget {
   final RecommendedMovie movie;
@@ -96,7 +96,8 @@ class RecommendedMovieCardWidget extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 4),
-                    _RecommendationReasonBadge(reason: movie.recommendationReason),
+                    _RecommendationReasonBadge(
+                        reason: movie.recommendationReason),
                   ],
                 ),
               ),

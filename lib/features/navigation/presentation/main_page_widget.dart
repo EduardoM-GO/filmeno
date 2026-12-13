@@ -1,7 +1,7 @@
 import 'package:filmeno/features/movie_recommendations/presentation/pages/recommendations_page_widget.dart';
 import 'package:filmeno/features/settings/presentation/settings_page_widget.dart';
 import 'package:filmeno/features/user_profile/presentation/profile_watchlist_page_widget.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 

@@ -10,20 +10,21 @@ class TrendingRepository {
   final Future<CachedFunctionalClient> _clientFuture;
   TrendingRepository(this._clientFuture);
 
-  Future<CachedFunctionalClient> get _client => _clientFuture;
-
   TaskEither<Falha, List<TrendingMovie>> getTrendingMovies({int page = 1}) {
     return TaskEither<Falha, CachedFunctionalClient>.tryCatch(
       () async => _clientFuture,
-      (error, stack) => FalhaDesconhecida(msg: 'Erro inesperado: $error', erro: error, stack: stack),
-    ).flatMap((client) => client.get(
-      '/trending/all/day',
-      params: {
-        'language': 'pt-BR',
-        'page': '$page',
-      },
-      cacheTtl: const Duration(minutes: 10),
-    )).map((response) {
+      (error, stack) => FalhaDesconhecida(
+          msg: 'Erro inesperado: $error', erro: error, stack: stack),
+    )
+        .flatMap((client) => client.get(
+              '/trending/all/day',
+              params: {
+                'language': 'pt-BR',
+                'page': '$page',
+              },
+              cacheTtl: const Duration(minutes: 10),
+            ))
+        .map((response) {
       final results = response['results'] as List;
       return results
           .map((m) => TrendingMovie.fromMap(m))

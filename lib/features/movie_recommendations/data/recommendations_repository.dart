@@ -4,8 +4,7 @@ import 'package:sembast/sembast.dart';
 import '../../../core/network/cached_functional_client.dart';
 import '../../../shared/exceptions/falha.dart';
 import '../../movie_search/domain/enums/media_type_enum.dart';
-import '../../movie_trending/domain/trending_movie.dart'
-    show TrendingMovie;
+import '../../movie_trending/domain/trending_movie.dart' show TrendingMovie;
 import '../domain/recommended_movie.dart';
 
 class RecommendationsRepository {
@@ -17,8 +16,6 @@ class RecommendationsRepository {
   final int _profileKey = 1;
 
   RecommendationsRepository(this._clientFuture, this._db);
-
-  Future<CachedFunctionalClient> get _client => _clientFuture;
 
   /// Busca títulos recomendados baseados na matriz de gêneros local.
   TaskEither<Falha, List<RecommendedMovie>> getRecommendedMovies() {
@@ -36,7 +33,9 @@ class RecommendationsRepository {
         final scores = Map<String, int>.from(profileDoc['genres_score'] as Map);
 
         // 2. Filtrar os 3 gêneros com maior pontuação (e que sejam positivos)
-        final topGenres = scores.entries.where((entry) => entry.value > 0).toList()
+        final topGenres = scores.entries
+            .where((entry) => entry.value > 0)
+            .toList()
           ..sort((a, b) => b.value.compareTo(a.value)); // Ordenação decrescente
 
         final genreIds = topGenres.take(3).map((e) => e.key).toList();
@@ -63,8 +62,10 @@ class RecommendationsRepository {
         ).run();
 
         final apiTitles = [
-          ...recommendedMovies.match((falha) => throw falha, (movies) => movies),
-          ...recommendedSeries.match((falha) => throw falha, (series) => series),
+          ...recommendedMovies.match(
+              (falha) => throw falha, (movies) => movies),
+          ...recommendedSeries.match(
+              (falha) => throw falha, (series) => series),
         ];
 
         final userMoviesSnapshot = await _moviesStore.find(_db);
@@ -73,31 +74,35 @@ class RecommendationsRepository {
         // Adicionar razão de recomendação baseada nos gêneros que coincidiram
         final recommendedWithReason = apiTitles
             .where(
-              (title) => !excludedIds.contains('${title.mediaType.storageValue}:${title.id}'),
-            )
+          (title) => !excludedIds
+              .contains('${title.mediaType.storageValue}:${title.id}'),
+        )
             .map((movie) {
-              final matchedGenres = movie.genreIds
-                  .where((g) => genreScores.containsKey(g.toString()))
-                  .map((g) => genreScores[g.toString()]!)
-                  .toList();
+          final matchedGenres = movie.genreIds
+              .where((g) => genreScores.containsKey(g.toString()))
+              .map((g) => genreScores[g.toString()]!)
+              .toList();
 
-              String reason;
-              if (matchedGenres.isNotEmpty) {
-                final topScore = matchedGenres.reduce((a, b) => a > b ? a : b);
-                final genreId = genreScores.entries.firstWhere((e) => e.value == topScore).key;
-                reason = 'Porque você curte ${_getGenreName(genreId)}';
-              } else {
-                reason = 'Baseado nos seus gostos';
-              }
+          String reason;
+          if (matchedGenres.isNotEmpty) {
+            final topScore = matchedGenres.reduce((a, b) => a > b ? a : b);
+            final genreId =
+                genreScores.entries.firstWhere((e) => e.value == topScore).key;
+            reason = 'Porque você curte ${_getGenreName(genreId)}';
+          } else {
+            reason = 'Baseado nos seus gostos';
+          }
 
-              return RecommendedMovie.fromTrendingMovie(movie, recommendationReason: reason);
-            })
-            .toList();
+          return RecommendedMovie.fromTrendingMovie(movie,
+              recommendationReason: reason);
+        }).toList();
 
         return recommendedWithReason;
       },
       (error, stack) => FalhaDesconhecida(
-          msg: 'Erro no motor de recomendações: $error', erro: error, stack: stack),
+          msg: 'Erro no motor de recomendações: $error',
+          erro: error,
+          stack: stack),
     );
   }
 
@@ -140,14 +145,19 @@ class RecommendationsRepository {
     required MediaTypeEnum fallbackMediaType,
     required CachedFunctionalClient client,
   }) {
-    return client.get(endpoint, params: {
-      'language': 'pt-BR',
-      'with_genres': genresParam,
-      'sort_by': 'popularity.desc',
-    }, cacheTtl: const Duration(hours: 2)).map((json) {
+    return client
+        .get(endpoint,
+            params: {
+              'language': 'pt-BR',
+              'with_genres': genresParam,
+              'sort_by': 'popularity.desc',
+            },
+            cacheTtl: const Duration(hours: 2))
+        .map((json) {
       final results = json['results'] as List;
       return results
-          .map((m) => TrendingMovie.fromMap(m, fallbackMediaType: fallbackMediaType))
+          .map((m) =>
+              TrendingMovie.fromMap(m, fallbackMediaType: fallbackMediaType))
           .toList();
     });
   }

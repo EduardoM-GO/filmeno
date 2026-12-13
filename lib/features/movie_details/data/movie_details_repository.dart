@@ -12,23 +12,24 @@ class MovieDetailsRepository {
   final Future<CachedFunctionalClient> _clientFuture;
   MovieDetailsRepository(this._clientFuture);
 
-  Future<CachedFunctionalClient> get _client => _clientFuture;
-
   TaskEither<Falha, MovieDetails> getDetails({
     required int mediaId,
     required MediaTypeEnum mediaType,
   }) {
     return TaskEither<Falha, CachedFunctionalClient>.tryCatch(
       () async => _clientFuture,
-      (error, stack) => FalhaDesconhecida(msg: 'Erro inesperado: $error', erro: error, stack: stack),
-    ).flatMap((client) => client.get(
-      '/${mediaType.endpointSegment}/$mediaId',
-      params: {
-        'append_to_response': 'credits,watch/providers',
-        'language': 'pt-BR',
-      },
-      cacheTtl: const Duration(hours: 1),
-    )).map((response) {
+      (error, stack) => FalhaDesconhecida(
+          msg: 'Erro inesperado: $error', erro: error, stack: stack),
+    )
+        .flatMap((client) => client.get(
+              '/${mediaType.endpointSegment}/$mediaId',
+              params: {
+                'append_to_response': 'credits,watch/providers',
+                'language': 'pt-BR',
+              },
+              cacheTtl: const Duration(hours: 1),
+            ))
+        .map((response) {
       final providersData = response['watch/providers']?['results']?['BR'];
       final flatrate = providersData?['flatrate'] as List? ?? [];
 

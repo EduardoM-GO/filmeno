@@ -1,7 +1,7 @@
 import 'package:filmeno/features/movie_details/presentation/movie_details_page_widget.dart';
 import 'package:filmeno/features/movie_search/domain/search_result.dart';
 import 'package:filmeno/features/movie_search/presentation/widgets/search_poster_thumb_widget.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 final class SearchResultTileWidget extends StatelessWidget {
   final SearchResult movie;

@@ -1,7 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:filmeno/core/network/api_config.dart';
 import 'package:filmeno/features/movie_details/domain/movie_details.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 final class MovieDetailsHeaderWidget extends StatelessWidget {
   final MovieDetails movie;
@@ -11,8 +11,9 @@ final class MovieDetailsHeaderWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final backdropUrl =
-        movie.backdropPath.isEmpty ? null : '${ApiConfig.baseImageUrl}w780${movie.backdropPath}';
+    final backdropUrl = movie.backdropPath.isEmpty
+        ? null
+        : '${ApiConfig.baseImageUrl}w780${movie.backdropPath}';
 
     return SliverAppBar(
       expandedHeight: 360.0,
@@ -20,7 +21,8 @@ final class MovieDetailsHeaderWidget extends StatelessWidget {
       elevation: 0,
       flexibleSpace: FlexibleSpaceBar(
         title: Text(movie.title),
-        titlePadding: const EdgeInsetsDirectional.only(start: 16, bottom: 16, end: 64),
+        titlePadding:
+            const EdgeInsetsDirectional.only(start: 16, bottom: 16, end: 64),
         centerTitle: false,
         background: Stack(
           fit: StackFit.expand,
@@ -72,7 +74,8 @@ final class MovieDetailsHeaderWidget extends StatelessWidget {
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(8),
                     child: CachedNetworkImage(
-                      imageUrl: '${ApiConfig.baseImageUrl}w185${movie.posterPath}',
+                      imageUrl:
+                          '${ApiConfig.baseImageUrl}w185${movie.posterPath}',
                       width: 86,
                       height: 128,
                       fit: BoxFit.cover,
