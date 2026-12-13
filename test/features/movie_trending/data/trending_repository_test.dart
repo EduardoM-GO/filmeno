@@ -1,14 +1,13 @@
 import 'package:filmeno/core/network/cached_functional_client.dart';
-import 'package:filmeno/core/network/network_providers.dart';
 import 'package:filmeno/features/movie_trending/data/trending_repository.dart';
-import 'package:filmeno/features/movie_trending/domain/trending_movie.dart';
 import 'package:filmeno/features/movie_search/domain/enums/media_type_enum.dart';
 import 'package:filmeno/shared/exceptions/falha.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';
 
-final class _MockCachedFunctionalClient extends Mock implements CachedFunctionalClient {}
+final class _MockCachedFunctionalClient extends Mock
+    implements CachedFunctionalClient {}
 
 void main() {
   group('TrendingRepository', () {
@@ -25,7 +24,8 @@ void main() {
       repository = TrendingRepository(Future.value(mockClient));
     });
 
-    test('Deve retornar lista de filmes quando a API retorna sucesso', () async {
+    test('Deve retornar lista de filmes quando a API retorna sucesso',
+        () async {
       // Arrange
       final response = {
         'results': [
@@ -47,10 +47,10 @@ void main() {
       };
 
       when(() => mockClient.get(
-        '/trending/all/day',
-        params: any(named: 'params'),
-        cacheTtl: any(named: 'cacheTtl'),
-      )).thenAnswer((_) => TaskEither.right(response));
+            '/trending/all/day',
+            params: any(named: 'params'),
+            cacheTtl: any(named: 'cacheTtl'),
+          )).thenAnswer((_) => TaskEither.right(response));
 
       // Act
       final result = await repository.getTrendingMovies(page: 1).run();
@@ -93,10 +93,10 @@ void main() {
       };
 
       when(() => mockClient.get(
-        '/trending/all/day',
-        params: any(named: 'params'),
-        cacheTtl: any(named: 'cacheTtl'),
-      )).thenAnswer((_) => TaskEither.right(response));
+            '/trending/all/day',
+            params: any(named: 'params'),
+            cacheTtl: any(named: 'cacheTtl'),
+          )).thenAnswer((_) => TaskEither.right(response));
 
       // Act
       final result = await repository.getTrendingMovies(page: 1).run();
@@ -116,10 +116,14 @@ void main() {
     test('Deve retornar FalhaRede quando o cliente falha', () async {
       // Arrange
       when(() => mockClient.get(
-        '/trending/all/day',
-        params: any(named: 'params'),
-        cacheTtl: any(named: 'cacheTtl'),
-      )).thenAnswer((_) => TaskEither.left(FalhaRede(msg: 'Erro de conexão', erro: Exception('network'), stack: StackTrace.current)));
+                '/trending/all/day',
+                params: any(named: 'params'),
+                cacheTtl: any(named: 'cacheTtl'),
+              ))
+          .thenAnswer((_) => TaskEither.left(FalhaRede(
+              msg: 'Erro de conexão',
+              erro: Exception('network'),
+              stack: StackTrace.current)));
 
       // Act
       final result = await repository.getTrendingMovies(page: 1).run();
@@ -135,23 +139,23 @@ void main() {
     test('Deve passar parâmetros corretos para a API', () async {
       // Arrange
       when(() => mockClient.get(
-        '/trending/all/day',
-        params: any(named: 'params'),
-        cacheTtl: any(named: 'cacheTtl'),
-      )).thenAnswer((_) => TaskEither.right({'results': []}));
+            '/trending/all/day',
+            params: any(named: 'params'),
+            cacheTtl: any(named: 'cacheTtl'),
+          )).thenAnswer((_) => TaskEither.right({'results': []}));
 
       // Act
       await repository.getTrendingMovies(page: 3).run();
 
       // Assert
       verify(() => mockClient.get(
-        '/trending/all/day',
-        params: {
-          'language': 'pt-BR',
-          'page': '3',
-        },
-        cacheTtl: any(named: 'cacheTtl'),
-      )).called(1);
+            '/trending/all/day',
+            params: {
+              'language': 'pt-BR',
+              'page': '3',
+            },
+            cacheTtl: any(named: 'cacheTtl'),
+          )).called(1);
     });
   });
 }

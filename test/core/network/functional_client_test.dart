@@ -29,7 +29,8 @@ void main() {
     result.match((_) => null, (data) => expect(data['id'], 1));
   });
 
-  test('Deve retornar Left(FalhaServidor) quando a chamada HTTP for 500', () async {
+  test('Deve retornar Left(FalhaServidor) quando a chamada HTTP for 500',
+      () async {
     // Arrange
     when(() => mockHttp.get(any(), headers: any(named: 'headers')))
         .thenAnswer((_) async => http.Response('Erro', 500));
