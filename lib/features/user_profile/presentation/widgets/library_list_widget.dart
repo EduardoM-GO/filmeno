@@ -1,6 +1,8 @@
 import 'package:filmeno/core/ui_kit/widgets/app_error_state_widget.dart';
 import 'package:filmeno/core/ui_kit/widgets/app_loading_state_widget.dart';
+import 'package:filmeno/core/ui_kit/widgets/cinema_empty_widget.dart';
 import 'package:filmeno/features/user_profile/domain/movie_interaction_status_enum.dart';
+import 'package:filmeno/features/user_profile/domain/user_interaction_movie.dart';
 import 'package:filmeno/features/user_profile/presentation/widgets/watchlist_movie_list_widget.dart';
 import 'package:filmeno/features/movie_search/domain/enums/media_type_filter_enum.dart';
 import 'package:flutter/material.dart';

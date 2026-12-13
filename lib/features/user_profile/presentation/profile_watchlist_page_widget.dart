@@ -57,6 +57,7 @@ class ProfileWatchlistPageWidget extends HookConsumerWidget {
                 ),
                 onChanged: (value) => searchQuery.value = value,
               ),
+            ),
           WatchlistFilterBarWidget(selectedFilter: selectedFilter),
           MediaTypeFilterBarWidget(
             selectedFilter: selectedMediaFilter,

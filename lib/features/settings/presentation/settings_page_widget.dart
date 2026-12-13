@@ -12,7 +12,7 @@ class SettingsPageWidget extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final settingsAsync = ref.watch(settingsNotifierProvider);
+    final settingsAsync = ref.watch(settingsProvider);
 
     return AppPageShellWidget(
       title: 'Configurações',
@@ -95,7 +95,7 @@ class SettingsPageWidget extends HookConsumerWidget {
           }).toList(),
           selected: {settings.themeMode},
           onSelectionChanged: (selection) {
-            ref.read(settingsNotifierProvider.notifier).updateThemeMode(selection.first);
+            ref.read(settingsProvider.notifier).updateThemeMode(selection.first);
           },
         ),
       ],
@@ -123,7 +123,7 @@ class SettingsPageWidget extends HookConsumerWidget {
           }).toList(),
           selected: {settings.language},
           onSelectionChanged: (selection) {
-            ref.read(settingsNotifierProvider.notifier).updateLanguage(selection.first);
+            ref.read(settingsProvider.notifier).updateLanguage(selection.first);
           },
         ),
       ],
@@ -135,7 +135,7 @@ class SettingsPageWidget extends HookConsumerWidget {
       title: const Text('Dados de uso anônimos'),
       subtitle: const Text('Ajude a melhorar o app enviando estatísticas anônimas'),
       value: settings.enableAnalytics,
-      onChanged: (value) => ref.read(settingsNotifierProvider.notifier).updateAnalytics(value),
+      onChanged: (value) => ref.read(settingsProvider.notifier).updateAnalytics(value),
     );
   }
 
@@ -162,7 +162,7 @@ class SettingsPageWidget extends HookConsumerWidget {
           FilledButton(
             onPressed: () {
               Navigator.pop(context);
-              ref.read(settingsNotifierProvider.notifier).clearCache();
+              ref.read(settingsProvider.notifier).clearCache();
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(content: Text('Cache limpo com sucesso')),
               );
