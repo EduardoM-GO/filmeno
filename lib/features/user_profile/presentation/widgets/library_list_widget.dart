@@ -5,7 +5,7 @@ import 'package:filmeno/features/user_profile/domain/movie_interaction_status_en
 import 'package:filmeno/features/user_profile/domain/user_interaction_movie.dart';
 import 'package:filmeno/features/user_profile/presentation/widgets/watchlist_movie_list_widget.dart';
 import 'package:filmeno/features/movie_search/domain/enums/media_type_filter_enum.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 class LibraryListWidget extends ConsumerWidget {
@@ -63,8 +63,8 @@ class LibraryListWidget extends ConsumerWidget {
 
           return WatchlistMovieListWidget(movies: filteredMovies);
         },
-        loading: () => const AppLoadingStateWidget(
-            label: 'Abrindo sua biblioteca...'),
+        loading: () =>
+            const AppLoadingStateWidget(label: 'Abrindo sua biblioteca...'),
         error: (err, __) => AppErrorStateWidget(error: err),
       ),
     );

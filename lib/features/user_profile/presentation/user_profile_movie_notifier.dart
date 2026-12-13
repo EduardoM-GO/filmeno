@@ -3,8 +3,7 @@ import 'package:filmeno/features/movie_search/domain/enums/media_type_enum.dart'
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/local_storage/sembast_provider.dart';
-import '../data/user_profile_repository.dart'
-    show UserProfileRepository;
+import '../data/user_profile_repository.dart' show UserProfileRepository;
 import '../domain/user_interaction_movie.dart';
 
 part 'user_profile_movie_notifier.g.dart';
@@ -50,10 +49,13 @@ class UserProfileMovieNotifier extends _$UserProfileMovieNotifier {
         updatedAt: DateTime.now(),
         voteAverage: voteAverage,
       );
-      await repository.saveMovieInteraction(interaction).run().then((either) => either.match(
-            (falha) => throw falha,
-            (_) => null,
-          ));
+      await repository
+          .saveMovieInteraction(interaction)
+          .run()
+          .then((either) => either.match(
+                (falha) => throw falha,
+                (_) => null,
+              ));
     }
 
     await _recalculateScores(repository);

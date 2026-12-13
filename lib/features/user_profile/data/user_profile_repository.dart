@@ -19,8 +19,8 @@ class UserProfileRepository {
         await _moviesStore.record(movie.interactionKey).put(_db, movie.toMap());
         return unit;
       },
-      (error, stack) =>
-          FalhaNoBancoDeDados(msg: 'Erro ao salvar interação: $error', erro: error, stack: stack),
+      (error, stack) => FalhaNoBancoDeDados(
+          msg: 'Erro ao salvar interação: $error', erro: error, stack: stack),
     );
   }
 
@@ -30,8 +30,8 @@ class UserProfileRepository {
         await _moviesStore.record(interactionKey).delete(_db);
         return unit;
       },
-      (error, stack) =>
-          FalhaNoBancoDeDados(msg: 'Erro ao remover interação: $error', erro: error, stack: stack),
+      (error, stack) => FalhaNoBancoDeDados(
+          msg: 'Erro ao remover interação: $error', erro: error, stack: stack),
     );
   }
 
@@ -39,16 +39,20 @@ class UserProfileRepository {
     return TaskEither.tryCatch(
       () async {
         final snapshots = await _moviesStore.find(_db);
-        return snapshots.map((s) => UserInteractionMovie.fromMap(s.value)).toList();
+        return snapshots
+            .map((s) => UserInteractionMovie.fromMap(s.value))
+            .toList();
       },
-      (error, stack) =>
-          FalhaNoBancoDeDados(msg: 'Erro ao buscar interações: $error', erro: error, stack: stack),
+      (error, stack) => FalhaNoBancoDeDados(
+          msg: 'Erro ao buscar interações: $error', erro: error, stack: stack),
     );
   }
 
   Stream<List<UserInteractionMovie>> watchMovies() {
     return _moviesStore.query().onSnapshots(_db).map((snapshots) {
-      return snapshots.map((s) => UserInteractionMovie.fromMap(s.value)).toList();
+      return snapshots
+          .map((s) => UserInteractionMovie.fromMap(s.value))
+          .toList();
     });
   }
 

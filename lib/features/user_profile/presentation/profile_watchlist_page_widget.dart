@@ -6,7 +6,7 @@ import 'package:filmeno/features/user_profile/domain/movie_interaction_status_en
 import 'package:filmeno/features/user_profile/presentation/user_profile_movie_notifier.dart';
 import 'package:filmeno/features/user_profile/presentation/widgets/library_list_widget.dart';
 import 'package:filmeno/features/user_profile/presentation/widgets/watchlist_filter_bar_widget.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -106,7 +106,8 @@ class ProfileWatchlistPageWidget extends HookConsumerWidget {
               selectedMediaFilter: selectedMediaFilter,
               searchQuery: searchQuery,
               sortOption: sortOption,
-              onRefresh: () => ref.read(userProfileMovieProvider.notifier).refresh(),
+              onRefresh: () =>
+                  ref.read(userProfileMovieProvider.notifier).refresh(),
             ),
           ),
         ],

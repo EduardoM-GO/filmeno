@@ -1,7 +1,7 @@
 import 'package:filmeno/features/movie_details/presentation/movie_details_page_widget.dart';
 import 'package:filmeno/features/user_profile/domain/user_interaction_movie.dart';
 import 'package:filmeno/features/user_profile/presentation/widgets/library_poster_widget.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 final class CardProfileWatchlistWidget extends StatelessWidget {
   final UserInteractionMovie movie;

@@ -1,5 +1,5 @@
 import 'package:filmeno/features/user_profile/domain/movie_interaction_status_enum.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 final class StatusFilterChipWidget extends StatelessWidget {
   final String label;

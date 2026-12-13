@@ -1,7 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:filmeno/core/network/api_config.dart';
 import 'package:filmeno/features/user_profile/presentation/widgets/library_poster_fallback_widget.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 final class LibraryPosterWidget extends StatelessWidget {
   final String posterPath;
