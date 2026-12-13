@@ -21,10 +21,10 @@ class BaseMediaItem {
     Map<String, dynamic> map, {
     MediaTypeEnum fallbackMediaType = MediaTypeEnum.unknown,
   }) {
-    final parsedMediaType = MediaTypeEnum.fromString(map['media_type'] as String?);
-    final mediaType = parsedMediaType.isSupported
-        ? parsedMediaType
-        : fallbackMediaType;
+    final parsedMediaType =
+        MediaTypeEnum.fromString(map['media_type'] as String?);
+    final mediaType =
+        parsedMediaType.isSupported ? parsedMediaType : fallbackMediaType;
 
     return BaseMediaItem(
       id: map['id'] ?? 0,

@@ -11,10 +11,12 @@ class FunctionalClient {
 
   FunctionalClient(this._client);
 
-  TaskEither<Falha, Map<String, dynamic>> get(String endpoint, {Map<String, String>? params}) {
+  TaskEither<Falha, Map<String, dynamic>> get(String endpoint,
+      {Map<String, String>? params}) {
     return TaskEither.tryCatch(
       () async {
-        final uri = Uri.parse('${ApiConfig.baseUrl}$endpoint').replace(queryParameters: params);
+        final uri = Uri.parse('${ApiConfig.baseUrl}$endpoint')
+            .replace(queryParameters: params);
         final response = await _client.get(uri, headers: ApiConfig.headers);
 
         if (response.statusCode == 200) {

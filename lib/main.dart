@@ -1,5 +1,5 @@
 import 'package:filmeno/features/navigation/presentation/main_page_widget.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import 'core/theme/dynamic_theme_provider.dart';

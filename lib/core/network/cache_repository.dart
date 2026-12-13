@@ -11,12 +11,12 @@ class CacheRepository {
   CacheRepository(this._db);
 
   /// Salva uma resposta da API no cache
-  TaskEither<Falha, Unit> setCache(String key, Map<String, dynamic> data, {Duration? ttl}) {
+  TaskEither<Falha, Unit> setCache(String key, Map<String, dynamic> data,
+      {Duration? ttl}) {
     return TaskEither.tryCatch(
       () async {
-        final expiresAt = ttl != null
-            ? DateTime.now().add(ttl).toIso8601String()
-            : null;
+        final expiresAt =
+            ttl != null ? DateTime.now().add(ttl).toIso8601String() : null;
         await _cacheStore.record(key).put(_db, {
           'data': data,
           'cached_at': DateTime.now().toIso8601String(),

@@ -3,7 +3,7 @@ import 'package:filmeno/features/movie_search/domain/enums/media_type_enum.dart'
 import 'package:filmeno/features/user_profile/domain/movie_interaction_status_enum.dart';
 import 'package:filmeno/features/user_profile/domain/user_interaction_movie.dart';
 import 'package:filmeno/features/user_profile/presentation/user_profile_movie_notifier.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 final class MovieInteractionControlsWidget extends ConsumerWidget {

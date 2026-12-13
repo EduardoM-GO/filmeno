@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../features/movie_trending/domain/trending_movie.dart';
 import '../../../features/movie_trending/presentation/widgets/movie_card_widget.dart';

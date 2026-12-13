@@ -23,7 +23,9 @@ class CachedFunctionalClient {
       }
 
       return _client.get(endpoint, params: params).flatMap((data) {
-        return _cache.setCache(_buildCacheKey(endpoint, params), data, ttl: cacheTtl).map((_) => data);
+        return _cache
+            .setCache(_buildCacheKey(endpoint, params), data, ttl: cacheTtl)
+            .map((_) => data);
       });
     });
   }
